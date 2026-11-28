@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chocomania | Chocolates &amp; Cakes Studio, Durg</title>
-    <meta name="description" content="Chocomania — freshly baked cakes and chocolates in Durg since 2008. Share your feedback for 10% off, rate us on Google, or order on WhatsApp.">
+    <meta name="description" content="Chocomania — freshly baked cakes and handmade chocolates in Durg since 2008. Order on WhatsApp, call our studio, leave a Google review, or claim 10% off with feedback.">
     <meta name="theme-color" content="#23807D">
 
     <link rel="icon" href="favicon_io/favicon.ico" sizes="any">
@@ -13,31 +13,41 @@
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="favicon_io/site.webmanifest">
 
-    <!-- Classic Elegant pairing: Playfair Display + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
     <style>
+        /* CSS-first semantic design tokens */
         :root {
-            --teal: #23807D;
-            --teal-dark: #145553;
-            --teal-deep: #0E3F3D;
-            --cream: #FBF6EE;
-            --cream-soft: #F3E9D8;
-            --cream-border: #DFD0B8;
-            --cocoa: #3D231A;
-            --cocoa-deep: #26140E;
-            --gold: #E9B65A;
-            --gold-hover: #F2C572;
-            --ink: #1C1917;
-            --ink-muted: #4A443F;
-            --white: #FFFFFF;
-            --radius-lg: 18px;
-            --radius-md: 12px;
+            /* Brand primitives */
+            --color-teal: #23807D;
+            --color-teal-dark: #145553;
+            --color-teal-deep: #0E3F3D;
+            --color-cream: #FBF6EE;
+            --color-cream-soft: #F3E9D8;
+            --color-cream-border: #DFD0B8;
+            --color-cocoa: #3D231A;
+            --color-cocoa-deep: #26140E;
+            --color-gold: #E9B65A;
+            --color-gold-hover: #F2C572;
+
+            /* Semantic tokens */
+            --surface-page: var(--color-cream);
+            --surface-card: #FFFFFF;
+            --surface-hero: var(--color-teal-deep);
+            --text-primary: #1C1917;
+            --text-secondary: #4A443F;
+            --text-on-dark: var(--color-cream);
+            --border-subtle: var(--color-cream-border);
+
+            /* Scale */
+            --radius-lg: 20px;
+            --radius-md: 14px;
             --radius-pill: 999px;
+            --shadow-soft: 0 4px 16px rgba(38, 20, 14, 0.05);
             --shadow-card: 0 14px 34px rgba(14, 63, 61, 0.14);
-            --shadow-hero: 0 20px 44px rgba(8, 28, 27, 0.34);
+            --shadow-hero: 0 22px 48px rgba(8, 28, 27, 0.34);
         }
 
         *, *::before, *::after {
@@ -55,8 +65,8 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             font-size: 16px;
             line-height: 1.6;
-            color: var(--ink);
-            background-color: var(--cream);
+            color: var(--text-primary);
+            background-color: var(--surface-page);
             max-width: 100%;
             overflow-x: hidden;
         }
@@ -66,7 +76,7 @@
         }
 
         :focus-visible {
-            outline: 3px solid var(--gold);
+            outline: 3px solid var(--color-gold);
             outline-offset: 3px;
         }
 
@@ -75,8 +85,8 @@
             left: -9999px;
             top: 0;
             z-index: 50;
-            background: var(--cocoa-deep);
-            color: var(--cream);
+            background: var(--color-cocoa-deep);
+            color: var(--color-cream);
             padding: 0.75rem 1.25rem;
             font-weight: 600;
             text-decoration: none;
@@ -94,22 +104,22 @@
             padding: 0 1.25rem;
         }
 
-        /* ---------- Top Editorial Header ---------- */
+        /* ---------- Top Header ---------- */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 30;
             background: rgba(251, 246, 238, 0.94);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--cream-border);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .header-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            min-height: 70px;
+            gap: 0.75rem;
+            min-height: 72px;
         }
 
         .brand {
@@ -117,7 +127,7 @@
             align-items: center;
             gap: 0.65rem;
             text-decoration: none;
-            color: var(--ink);
+            color: var(--text-primary);
             min-height: 44px;
             min-width: 0;
         }
@@ -139,15 +149,15 @@
 
         .brand-name {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.12rem;
+            font-size: 1.15rem;
             font-weight: 700;
             letter-spacing: -0.01em;
-            color: var(--teal-deep);
+            color: var(--color-teal-deep);
         }
 
         .brand-meta {
             font-size: 0.72rem;
-            color: var(--ink-muted);
+            color: var(--text-secondary);
             font-weight: 500;
             white-space: nowrap;
             overflow: hidden;
@@ -157,7 +167,7 @@
         .header-nav {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex: none;
         }
 
@@ -165,8 +175,8 @@
             display: none;
             align-items: center;
             min-height: 44px;
-            padding: 0.5rem 0.85rem;
-            color: var(--ink);
+            padding: 0.5rem 0.9rem;
+            color: var(--text-primary);
             text-decoration: none;
             font-size: 0.92rem;
             font-weight: 500;
@@ -175,36 +185,42 @@
         }
 
         .nav-link:hover {
-            background: var(--cream-soft);
-            color: var(--teal-deep);
+            background: var(--color-cream-soft);
+            color: var(--color-teal-deep);
         }
 
-        .header-cta {
+        .header-call-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
             min-height: 44px;
-            padding: 0.55rem 0.9rem;
+            padding: 0.55rem 0.95rem;
             border-radius: var(--radius-pill);
-            background: var(--cocoa);
-            color: var(--cream);
+            background: var(--color-teal-deep);
+            color: var(--color-cream);
             text-decoration: none;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 600;
             white-space: nowrap;
-            border: 1px solid var(--cocoa);
-            transition: background-color 180ms ease, transform 180ms ease;
+            border: 1px solid var(--color-teal-deep);
+            box-shadow: 0 2px 10px rgba(14, 63, 61, 0.16);
+            transition: background-color 180ms ease, border-color 180ms ease;
         }
 
-        .header-cta:hover {
-            background: var(--cocoa-deep);
+        .header-call-btn:hover {
+            background: var(--color-teal-dark);
+            border-color: var(--color-teal-dark);
         }
 
-        /* ---------- Hero & Priority Actions ---------- */
+        .call-number-full {
+            display: none;
+        }
+
+        /* ---------- Hero Section ---------- */
         .hero {
             position: relative;
-            background-color: var(--teal-deep);
-            color: var(--cream);
+            background-color: var(--surface-hero);
+            color: var(--text-on-dark);
             padding: 2.5rem 0 3.25rem;
             overflow: hidden;
         }
@@ -223,7 +239,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, rgba(14, 63, 61, 0.92) 0%, rgba(20, 85, 83, 0.84) 55%, rgba(14, 63, 61, 0.95) 100%);
+            background: linear-gradient(135deg, rgba(14, 63, 61, 0.93) 0%, rgba(20, 85, 83, 0.84) 55%, rgba(14, 63, 61, 0.95) 100%);
             z-index: 0;
         }
 
@@ -232,7 +248,7 @@
             z-index: 1;
             display: grid;
             grid-template-columns: minmax(0, 1fr);
-            gap: 2rem;
+            gap: 2.25rem;
             align-items: center;
         }
 
@@ -259,7 +275,7 @@
             border-radius: var(--radius-pill);
             background: rgba(251, 246, 238, 0.14);
             border: 1px solid rgba(251, 246, 238, 0.28);
-            color: var(--cream);
+            color: var(--color-cream);
             font-size: 0.82rem;
             font-weight: 600;
             letter-spacing: 0.02em;
@@ -268,77 +284,97 @@
 
         .hero h1 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(2rem, 4.6vw, 3.2rem);
+            font-size: clamp(2.05rem, 4.5vw, 3.25rem);
             line-height: 1.12;
             font-weight: 700;
             margin: 0 0 1rem;
-            max-width: 14ch;
+            max-width: 15ch;
         }
 
         .hero-lead {
             font-size: 1.04rem;
             line-height: 1.65;
             color: rgba(251, 246, 238, 0.92);
-            max-width: 46ch;
-            margin: 0 0 1.5rem;
+            max-width: 44ch;
+            margin: 0 0 1.6rem;
         }
 
-        .hero-highlights {
+        .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.65rem;
-            margin: 0;
-            padding: 0;
-            list-style: none;
+            align-items: center;
+            gap: 0.75rem;
         }
 
-        .hero-highlights li {
+        .hero-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            font-size: 0.86rem;
-            font-weight: 500;
-            color: var(--cream);
-            background: rgba(14, 63, 61, 0.55);
-            border: 1px solid rgba(251, 246, 238, 0.22);
-            padding: 0.4rem 0.8rem;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 46px;
+            padding: 0.7rem 1.25rem;
             border-radius: var(--radius-pill);
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
         }
 
-        /* ---------- Priority Conversion Stack (1st: Feedback, 2nd: Google Rating) ---------- */
-        .priority-stack {
+        .hero-btn--whatsapp {
+            background: rgba(251, 246, 238, 0.14);
+            color: var(--color-cream);
+            border: 1px solid rgba(251, 246, 238, 0.42);
+        }
+
+        .hero-btn--whatsapp:hover {
+            background: rgba(251, 246, 238, 0.24);
+            border-color: var(--color-gold);
+        }
+
+        .hero-btn--ghost {
+            color: var(--color-gold);
+            padding: 0.7rem 0.6rem;
+        }
+
+        .hero-btn--ghost:hover {
+            color: var(--color-gold-hover);
+        }
+
+        /* ---------- Featured Customer Cards ---------- */
+        .spotlight-stack {
             display: flex;
             flex-direction: column;
             gap: 1.15rem;
             min-width: 0;
         }
 
-        .priority-card {
+        .spotlight-card {
+            container-type: inline-size;
             position: relative;
             border-radius: var(--radius-lg);
-            padding: 1.35rem;
+            padding: 1.4rem;
             box-shadow: var(--shadow-hero);
-            transition: transform 200ms ease, box-shadow 200ms ease;
             min-width: 0;
         }
 
-        .priority-card--feedback {
-            background: linear-gradient(155deg, var(--cocoa) 0%, var(--cocoa-deep) 100%);
-            color: var(--cream);
-            border: 2px solid var(--gold);
+        .spotlight-card--gift {
+            background: linear-gradient(155deg, var(--color-cocoa) 0%, var(--color-cocoa-deep) 100%);
+            color: var(--color-cream);
+            border: 1.5px solid rgba(233, 182, 90, 0.85);
         }
 
-        .priority-card--rating {
-            background: var(--cream);
-            color: var(--ink);
-            border: 1px solid var(--cream-border);
+        .spotlight-card--reviews {
+            background: var(--color-cream);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
         }
 
         .card-top {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.6rem;
             margin-bottom: 0.85rem;
         }
 
@@ -348,47 +384,47 @@
             gap: 0.35rem;
             padding: 0.28rem 0.75rem;
             border-radius: var(--radius-pill);
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
 
         .pill-badge--gold {
-            background: var(--gold);
-            color: var(--cocoa-deep);
+            background: var(--color-gold);
+            color: var(--color-cocoa-deep);
         }
 
         .pill-badge--teal {
             background: rgba(35, 128, 125, 0.12);
-            color: var(--teal-deep);
+            color: var(--color-teal-deep);
         }
 
-        .step-tag {
-            font-size: 0.78rem;
-            font-weight: 600;
+        .card-note {
+            font-size: 0.8rem;
+            font-weight: 500;
             opacity: 0.82;
         }
 
-        .priority-card h2 {
+        .spotlight-card h2 {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.5rem;
+            font-size: 1.48rem;
             line-height: 1.22;
-            margin: 0 0 0.5rem;
+            margin: 0 0 0.45rem;
         }
 
-        .priority-card p {
+        .spotlight-card p {
             margin: 0 0 1.2rem;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             line-height: 1.55;
         }
 
-        .priority-card--feedback p {
+        .spotlight-card--gift p {
             color: rgba(251, 246, 238, 0.9);
         }
 
-        .priority-card--rating p {
-            color: var(--ink-muted);
+        .spotlight-card--reviews p {
+            color: var(--text-secondary);
         }
 
         .stars-row {
@@ -408,36 +444,36 @@
             padding: 0.8rem 1.25rem;
             border-radius: var(--radius-pill);
             font-family: inherit;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 700;
             text-decoration: none;
             border: none;
-            transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+            transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
         }
 
         .btn--primary {
-            background: var(--gold);
-            color: var(--cocoa-deep);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+            background: var(--color-gold);
+            color: var(--color-cocoa-deep);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
         }
 
         .btn--primary:hover {
-            background: var(--gold-hover);
+            background: var(--color-gold-hover);
         }
 
         .btn--secondary {
-            background: var(--teal-deep);
-            color: var(--white);
+            background: var(--color-teal-deep);
+            color: #FFFFFF;
         }
 
         .btn--secondary:hover {
-            background: var(--teal-dark);
+            background: var(--color-teal-dark);
         }
 
-        /* ---------- Secondary Section: Order, Follow & Visit ---------- */
+        /* ---------- Order, Follow & Visit Section ---------- */
         .connect-section {
             padding: 3.5rem 0 4rem;
-            background: var(--cream);
+            background: var(--surface-page);
         }
 
         .section-head {
@@ -450,7 +486,7 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: var(--teal-dark);
+            color: var(--color-teal-dark);
             margin: 0 0 0.45rem;
         }
 
@@ -458,13 +494,13 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-size: clamp(1.65rem, 3vw, 2.2rem);
             line-height: 1.2;
-            color: var(--cocoa-deep);
+            color: var(--color-cocoa-deep);
             margin: 0 0 0.6rem;
         }
 
         .section-head p {
             margin: 0;
-            color: var(--ink-muted);
+            color: var(--text-secondary);
             font-size: 0.98rem;
         }
 
@@ -479,18 +515,18 @@
             align-items: center;
             gap: 1rem;
             padding: 1.2rem 1.25rem;
-            min-height: 84px;
+            min-height: 86px;
             border-radius: var(--radius-md);
-            background: var(--white);
-            border: 1px solid var(--cream-border);
-            color: var(--ink);
+            background: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
             text-decoration: none;
-            box-shadow: 0 4px 14px rgba(38, 20, 14, 0.04);
+            box-shadow: var(--shadow-soft);
             transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
         }
 
         .channel-card:hover {
-            border-color: var(--teal);
+            border-color: var(--color-teal);
             background: #FFFDF9;
             box-shadow: var(--shadow-card);
         }
@@ -502,12 +538,12 @@
             flex: none;
             display: grid;
             place-items: center;
-            color: var(--white);
+            color: #FFFFFF;
         }
 
         .channel-icon--whatsapp { background: #168A41; }
         .channel-icon--instagram { background: linear-gradient(135deg, #D6249F 0%, #FD5949 60%, #E9922A 100%); }
-        .channel-icon--call { background: var(--teal-deep); }
+        .channel-icon--call { background: var(--color-teal-deep); }
         .channel-icon--maps { background: #C5221F; }
 
         .channel-body {
@@ -519,19 +555,19 @@
             display: block;
             font-weight: 700;
             font-size: 1.02rem;
-            color: var(--ink);
+            color: var(--text-primary);
             margin-bottom: 0.15rem;
         }
 
         .channel-sub {
             display: block;
             font-size: 0.88rem;
-            color: var(--ink-muted);
+            color: var(--text-secondary);
         }
 
         .channel-arrow {
             flex: none;
-            color: var(--teal-dark);
+            color: var(--color-teal-dark);
             opacity: 0.7;
             transition: opacity 180ms ease, transform 180ms ease;
         }
@@ -543,10 +579,10 @@
 
         /* ---------- Footer ---------- */
         .site-footer {
-            background: var(--teal-deep);
-            color: var(--cream);
+            background: var(--color-teal-deep);
+            color: var(--color-cream);
             padding: 2.25rem 0;
-            border-top: 4px solid var(--gold);
+            border-top: 4px solid var(--color-gold);
         }
 
         .footer-inner {
@@ -579,7 +615,7 @@
             border-radius: var(--radius-pill);
             border: 1px solid rgba(251, 246, 238, 0.35);
             background: rgba(251, 246, 238, 0.08);
-            color: var(--cream);
+            color: var(--color-cream);
             text-decoration: none;
             font-size: 0.86rem;
             font-weight: 600;
@@ -587,12 +623,21 @@
         }
 
         .footer-app-link:hover {
-            border-color: var(--gold);
-            color: var(--gold);
+            border-color: var(--color-gold);
+            color: var(--color-gold);
             background: rgba(14, 63, 61, 0.8);
         }
 
-        /* ---------- Responsive Breakpoints (Mobile-first) ---------- */
+        /* ---------- Responsive Breakpoints (Tailwind-aligned mobile-first) ---------- */
+        @media (min-width: 640px) {
+            .call-label-short {
+                display: none;
+            }
+            .call-number-full {
+                display: inline;
+            }
+        }
+
         @media (min-width: 768px) {
             .nav-link {
                 display: inline-flex;
@@ -619,11 +664,11 @@
             }
 
             .hero-grid {
-                grid-template-columns: 1.05fr 0.95fr;
+                grid-template-columns: 1.06fr 0.94fr;
                 gap: 3rem;
             }
 
-            .priority-card {
+            .spotlight-card {
                 padding: 1.75rem;
             }
         }
@@ -653,11 +698,14 @@
             </a>
 
             <nav class="header-nav" aria-label="Primary navigation">
-                <a class="nav-link" href="#priority-feedback">Feedback</a>
-                <a class="nav-link" href="#priority-rating">Google Rating</a>
-                <a class="nav-link" href="#connect">Order &amp; Follow</a>
-                <a class="header-cta" href="https://tally.so/r/X5oGoV" data-feedback-trigger="true" target="_blank" rel="noopener">
-                    10% Off Feedback
+                <a class="nav-link" href="#google-reviews">Reviews</a>
+                <a class="nav-link" href="#connect">Order &amp; Visit</a>
+                <a class="header-call-btn" href="tel:+917000671411" aria-label="Call Chocomania at +91 70006 71411">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span class="call-label-short">Call Us</span>
+                    <span class="call-number-full">+91 70006 71411</span>
                 </a>
             </nav>
         </div>
@@ -675,40 +723,48 @@
                         </svg>
                         Freshly baked in Durg since 2008
                     </span>
-                    <h1 id="hero-heading">Handcrafted Cakes &amp; Chocolates, Shaped by You.</h1>
+                    <h1 id="hero-heading">Handcrafted Cakes &amp; Artisan Chocolates.</h1>
                     <p class="hero-lead">
-                        Your experience matters most to our kitchen. Take a moment to share quick feedback for 10% off your next order, or leave us a Google rating so more neighbours in Durg can find us.
+                        Made fresh in our Durg studio for every celebration and sweet craving. Order custom cakes on WhatsApp, give us a call, or stop by our studio.
                     </p>
-                    <ul class="hero-highlights">
-                        <li>1. Quick Feedback (10% Off)</li>
-                        <li>2. Google Rating</li>
-                        <li>3. WhatsApp, Instagram &amp; Studio</li>
-                    </ul>
+                    <div class="hero-actions">
+                        <a class="hero-btn hero-btn--whatsapp" href="https://wa.me/917000671411?text=Hi!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                            </svg>
+                            Order on WhatsApp
+                        </a>
+                        <a class="hero-btn hero-btn--ghost" href="#connect">
+                            Visit &amp; Follow
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 5v14"/>
+                                <path d="m19 12-7 7-7-7"/>
+                            </svg>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="priority-stack" aria-label="Priority actions">
-                    <!-- PRIORITY 1: FEEDBACK -->
-                    <article class="priority-card priority-card--feedback" id="priority-feedback">
+                <div class="spotlight-stack" aria-label="Customer perks and reviews">
+                    <article class="spotlight-card spotlight-card--gift" id="customer-feedback">
                         <div class="card-top">
-                            <span class="pill-badge pill-badge--gold">Priority 1 · 10% Off</span>
-                            <span class="step-tag">Takes under 60 sec</span>
+                            <span class="pill-badge pill-badge--gold">10% Off Next Order</span>
+                            <span class="card-note">Takes under 60 sec</span>
                         </div>
-                        <h2>Share Your Feedback</h2>
+                        <h2>Enjoyed Your Treats?</h2>
                         <p>
-                            Tell us how your cake or chocolates tasted and what we can make even better. Unlock a 10% discount on your next order right after submitting.
+                            We would love to hear how your cake or chocolates tasted. Share a quick note and enjoy 10% off your next order with us.
                         </p>
                         <a class="btn btn--primary" id="openFeedback" data-feedback-trigger="true" href="https://tally.so/r/X5oGoV" target="_blank" rel="noopener" aria-haspopup="dialog">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                             </svg>
-                            Share Feedback &amp; Get 10% Off
+                            Share Feedback &amp; Claim 10% Off
                         </a>
                     </article>
 
-                    <!-- PRIORITY 2: GOOGLE RATING -->
-                    <article class="priority-card priority-card--rating" id="priority-rating">
+                    <article class="spotlight-card spotlight-card--reviews" id="google-reviews">
                         <div class="card-top">
-                            <span class="pill-badge pill-badge--teal">Priority 2 · Google Review</span>
+                            <span class="pill-badge pill-badge--teal">Google Reviews</span>
                             <div class="stars-row" aria-label="5 star rating icon">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -719,20 +775,19 @@
                         </div>
                         <h2>Rate Us on Google</h2>
                         <p>
-                            Loved our treats? Leave a star rating or short review on Google to support our Durg studio and help others choose with confidence.
+                            Happy with your order? Leave a quick Google rating so fellow dessert lovers in Durg can find our studio.
                         </p>
                         <a class="btn btn--secondary" href="https://g.page/r/CXkckgLz-XE4EAE/review" target="_blank" rel="noopener">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                             </svg>
-                            Rate Chocomania on Google
+                            Leave a Google Review
                         </a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- NEXT: WHATSAPP, INSTAGRAM, CALL & MAPS -->
         <section class="connect-section" id="connect" aria-labelledby="connect-heading">
             <div class="container">
                 <div class="section-head">
